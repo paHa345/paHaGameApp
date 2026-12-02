@@ -8,6 +8,8 @@ import SelectedItemMenuMain from "./SelectedItemMenuMain";
 import PlayerStats from "./PlayerStats";
 import LevelUpIcon from "./LevelUpIcon";
 import LevelUpMenuMain from "../LevelUpMenu/LevelUpMenuMain";
+import PlayerModelMain from "./PlayerModelMain";
+import { OrbitControls, View } from "@react-three/drei";
 
 interface IInventoryMenuProps {
   isMobile: boolean;
@@ -38,6 +40,9 @@ const InventoryMenuMain = ({ isMobile }: IInventoryMenuProps) => {
 
       {/* Level Up Menu */}
       <LevelUpMenuMain></LevelUpMenuMain>
+
+      {/* Player preview */}
+      {/* <PlayerModelMain></PlayerModelMain> */}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import localFont from "next/font/local";
-import { useKeyboardControls, useTexture } from "@react-three/drei";
+import { OrbitControls, useKeyboardControls, useTexture, View } from "@react-three/drei";
 import { useDispatch, useSelector } from "react-redux";
 import {
   IReactThreeFiberGameSlice,

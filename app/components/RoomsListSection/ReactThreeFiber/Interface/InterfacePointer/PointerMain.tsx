@@ -7,13 +7,15 @@ import { useDispatch, useSelector } from "react-redux";
 import Pointer from "./Pointer";
 import PointerDragContainer from "./PointerDragContainer";
 import { AppDispatch } from "@/app/store";
-import { inventoryItemTypes, StatType } from "@/app/types";
+import { inventoryItemTypes, PointerDownType, PointerUpType, StatType } from "@/app/types";
 
 const PointerMain = () => {
   // const [movePointerStatus, setMovePointerStatus] = useState(false);
 
-  const pointerDownContainerElRef = useRef<HTMLElement>(null);
-  const pointerDownContainerTypeRef = useRef<String>(null);
+  const pointerDownContainerTypeRef = useRef<PointerDownType>(null);
+  const pointerDownCurrentElRef = useRef<HTMLElement>(null);
+  const pointerUpContainerTypeRef = useRef<PointerUpType>(null);
+  const pointerUpCurrentElRef = useRef<HTMLElement>(null);
 
   const dispatch = useDispatch<AppDispatch>();
   const showInventory = useSelector(
@@ -97,47 +99,82 @@ const PointerMain = () => {
       if (!showInventory) return;
       e.preventDefault();
       console.log("Inventory click");
-      const inventoryContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el): el is HTMLElement => {
-          return el.classList.contains("inventoryContainer");
-        });
 
-      if (inventoryContainer) {
-        pointerDownContainerElRef.current = inventoryContainer;
+      pointerDownContainerTypeRef.current = null;
+      pointerDownCurrentElRef.current = null;
 
-        if (!pointerDownContainerElRef.current.getAttribute("data-index")) return;
-        dispatch(
-          ReactThreeFiberGameActions.setPointerClickCoords({
-            x: coordsRef.current.x,
-            y: coordsRef.current.y,
-          }),
-        );
-        dispatch(
-          ReactThreeFiberGameActions.setSelectedItem({
-            position: "inventory",
-            index: Number(pointerDownContainerElRef.current.getAttribute("data-index")),
-          }),
-        );
-        dispatch(
-          ReactThreeFiberGameActions.addInventoryItemToDragContainer({
-            dragItemIndex: Number(pointerDownContainerElRef.current.getAttribute("data-index")),
-          }),
-        );
+      const pointerDownContainerEls = document.elementsFromPoint(
+        coordsRef.current.x,
+        coordsRef.current.y,
+      );
+      for (const el of pointerDownContainerEls) {
+        const element = el as HTMLElement;
 
-        return;
+        if (
+          element.classList.contains("inventoryContainer") &&
+          element.getAttribute("data-index")
+        ) {
+          pointerDownContainerTypeRef.current = PointerDownType.Inventory;
+          pointerDownCurrentElRef.current = element;
+          break;
+        }
+        if (
+          element.classList.contains("equipmentContainer") &&
+          element.getAttribute("data-equipmenttype")
+        ) {
+          pointerDownContainerTypeRef.current = PointerDownType.Equipment;
+          pointerDownCurrentElRef.current = element;
+
+          break;
+        }
+        if (element.classList.contains("levelUpIcon")) {
+          pointerDownContainerTypeRef.current = PointerDownType.LevelUp;
+          pointerDownCurrentElRef.current = element;
+
+          break;
+        }
+        if (element.classList.contains("setStatButton")) {
+          pointerDownContainerTypeRef.current = PointerDownType.SetStat;
+          pointerDownCurrentElRef.current = element;
+
+          break;
+        }
+        if (element.classList.contains("applyCancelLevelUp")) {
+          pointerDownContainerTypeRef.current = PointerDownType.ApplyCancelLevelUp;
+          pointerDownCurrentElRef.current = element;
+
+          break;
+        }
       }
 
-      const equipmentContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el): el is HTMLElement => {
-          return el.classList.contains("equipmentContainer");
-        });
+      if (!pointerDownCurrentElRef.current) return;
 
-      if (equipmentContainer) {
-        pointerDownContainerElRef.current = equipmentContainer;
-
-        if (pointerDownContainerElRef.current.classList.contains("equipmentContainer")) {
+      switch (pointerDownContainerTypeRef.current) {
+        case PointerDownType.Inventory: {
+          const dataIndex = Number(pointerDownCurrentElRef.current.getAttribute("data-index"));
+          dispatch(
+            ReactThreeFiberGameActions.setPointerClickCoords({
+              x: coordsRef.current.x,
+              y: coordsRef.current.y,
+            }),
+          );
+          dispatch(
+            ReactThreeFiberGameActions.setSelectedItem({
+              position: "inventory",
+              index: dataIndex,
+            }),
+          );
+          dispatch(
+            ReactThreeFiberGameActions.addInventoryItemToDragContainer({
+              dragItemIndex: dataIndex,
+            }),
+          );
+          break;
+        }
+        case PointerDownType.Equipment: {
+          const dataEquipmentType = pointerDownCurrentElRef.current.getAttribute(
+            "data-equipmenttype",
+          ) as inventoryItemTypes;
           dispatch(
             ReactThreeFiberGameActions.setPointerClickCoords({
               x: coordsRef.current.x,
@@ -148,118 +185,145 @@ const PointerMain = () => {
           dispatch(
             ReactThreeFiberGameActions.setSelectedItem({
               position: "equipment",
-              type: pointerDownContainerElRef.current.getAttribute(
-                "data-equipmenttype",
-              ) as inventoryItemTypes,
+              type: dataEquipmentType,
             }),
           );
 
           dispatch(
             ReactThreeFiberGameActions.addEquipmentItemToDragContainer({
-              equipmentItemType: pointerDownContainerElRef.current.getAttribute(
-                "data-equipmenttype",
-              ) as inventoryItemTypes,
+              equipmentItemType: dataEquipmentType,
             }),
           );
+          break;
         }
+        case PointerDownType.LevelUp: {
+          dispatch(ReactThreeFiberGameActions.setShowLevelUpMenuStatus(true));
 
-        return;
-      }
-
-      const levelUpButtonContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el): el is HTMLElement => {
-          return el.classList.contains("levelUpIcon");
-        });
-
-      if (levelUpButtonContainer) {
-        pointerDownContainerElRef.current = levelUpButtonContainer;
-
-        dispatch(ReactThreeFiberGameActions.setShowLevelUpMenuStatus(true));
-        return;
-      }
-
-      const setStatButtonContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el): el is HTMLElement => {
-          return el.classList.contains("setStatButton");
-        });
-
-      if (setStatButtonContainer) {
-        pointerDownContainerElRef.current = setStatButtonContainer;
-        const type = pointerDownContainerElRef.current.dataset.type as StatType;
-        const action = pointerDownContainerElRef.current.dataset.action as "increase" | "decrease";
-        dispatch(
-          ReactThreeFiberGameActions.setLevelUpPlayerStat({
-            statType: type,
-            statAction: action,
-          }),
-        );
-
-        return;
-      }
-
-      const applyCancelLevelUpContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el): el is HTMLElement => {
-          return el.classList.contains("applyCancelLevelUp");
-        });
-
-      if (applyCancelLevelUpContainer) {
-        pointerDownContainerElRef.current = applyCancelLevelUpContainer;
-        const applylevelupstatus = pointerDownContainerElRef.current.dataset.applylevelupstatus;
-
-        if (applylevelupstatus === "true") {
-          dispatch(ReactThreeFiberGameActions.applyPlayersStatChange());
+          break;
         }
-        if (applylevelupstatus === "false") {
-          dispatch(ReactThreeFiberGameActions.deniedPlayersStatChange());
+        case PointerDownType.SetStat: {
+          const type = pointerDownCurrentElRef.current.dataset.type as StatType;
+          const action = pointerDownCurrentElRef.current.dataset.action as "increase" | "decrease";
+          dispatch(
+            ReactThreeFiberGameActions.setLevelUpPlayerStat({
+              statType: type,
+              statAction: action,
+            }),
+          );
+          break;
         }
+        case PointerDownType.ApplyCancelLevelUp: {
+          const applylevelupstatus = pointerDownCurrentElRef.current.dataset.applylevelupstatus;
 
-        return;
+          if (applylevelupstatus === "true") {
+            dispatch(ReactThreeFiberGameActions.applyPlayersStatChange());
+          }
+          if (applylevelupstatus === "false") {
+            dispatch(ReactThreeFiberGameActions.deniedPlayersStatChange());
+          }
+          break;
+        }
       }
     };
 
     const pointerUpHandler = (e: MouseEvent) => {
       // setMovePointerStatus(false);
+      pointerUpContainerTypeRef.current = null;
+      pointerUpCurrentElRef.current = null;
       dispatch(ReactThreeFiberGameActions.setMovePointerStatus(false));
 
       dispatch(ReactThreeFiberGameActions.setPointerClickCoords({ x: 0, y: 0 }));
       if (!showInventory) return;
-      const pointerUpEquipmentElement = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el) => {
-          return el.classList.contains("equipmentContainer");
-        });
-      const inventoryContainer = document
-        .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-        .find((el) => {
-          return el.classList.contains("inventoryContainer");
-        });
-      if (inventoryContainer) {
-        dispatch(ReactThreeFiberGameActions.addDragItemToInventory());
-      }
-      if (!pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
-        dispatch(ReactThreeFiberGameActions.clearDragItemContainer());
-      }
-      if (pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
-        dispatch(
-          ReactThreeFiberGameActions.addDragItemToEquipment({
-            addedEquipmentType: pointerUpEquipmentElement?.getAttribute(
-              "data-equipmenttype",
-            ) as inventoryItemTypes,
-          }),
-        );
 
-        dispatch(
-          ReactThreeFiberGameActions.setSelectedItem({
-            position: "equipment",
-            type: pointerUpEquipmentElement?.getAttribute(
-              "data-equipmenttype",
-            ) as inventoryItemTypes,
-          }),
-        );
+      const pointerUpEquipmentElements = document.elementsFromPoint(
+        coordsRef.current.x,
+        coordsRef.current.y,
+      );
+
+      for (const el of pointerUpEquipmentElements) {
+        const element = el as HTMLElement;
+
+        if (el.classList.contains("equipmentContainer")) {
+          pointerUpContainerTypeRef.current = PointerUpType.Equipment;
+          pointerUpCurrentElRef.current = element;
+          break;
+        }
+        if (el.classList.contains("inventoryContainer")) {
+          pointerUpContainerTypeRef.current = PointerUpType.Inventory;
+          pointerUpCurrentElRef.current = element;
+          break;
+        }
       }
+
+      console.log(pointerUpContainerTypeRef);
+
+      if (!pointerUpCurrentElRef.current) return;
+
+      switch (pointerUpContainerTypeRef.current) {
+        case PointerUpType.Inventory: {
+          dispatch(ReactThreeFiberGameActions.addDragItemToInventory());
+          break;
+        }
+        case PointerUpType.Equipment: {
+          if (!pointerUpCurrentElRef.current.getAttribute("data-equipmenttype")) {
+            dispatch(ReactThreeFiberGameActions.clearDragItemContainer());
+          }
+          if (pointerUpCurrentElRef.current.getAttribute("data-equipmenttype")) {
+            dispatch(
+              ReactThreeFiberGameActions.addDragItemToEquipment({
+                addedEquipmentType: pointerUpCurrentElRef.current.getAttribute(
+                  "data-equipmenttype",
+                ) as inventoryItemTypes,
+              }),
+            );
+
+            dispatch(
+              ReactThreeFiberGameActions.setSelectedItem({
+                position: "equipment",
+                type: pointerUpCurrentElRef.current.getAttribute(
+                  "data-equipmenttype",
+                ) as inventoryItemTypes,
+              }),
+            );
+          }
+          break;
+        }
+      }
+
+      // const pointerUpEquipmentElement = document
+      //   .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
+      //   .find((el) => {
+      //     return el.classList.contains("equipmentContainer");
+      //   });
+      // const inventoryContainer = document
+      //   .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
+      //   .find((el) => {
+      //     return el.classList.contains("inventoryContainer");
+      //   });
+      // if (inventoryContainer) {
+      //   dispatch(ReactThreeFiberGameActions.addDragItemToInventory());
+      // }
+      // if (!pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
+      //   dispatch(ReactThreeFiberGameActions.clearDragItemContainer());
+      // }
+      // if (pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
+      //   dispatch(
+      //     ReactThreeFiberGameActions.addDragItemToEquipment({
+      //       addedEquipmentType: pointerUpEquipmentElement?.getAttribute(
+      //         "data-equipmenttype",
+      //       ) as inventoryItemTypes,
+      //     }),
+      //   );
+
+      //   dispatch(
+      //     ReactThreeFiberGameActions.setSelectedItem({
+      //       position: "equipment",
+      //       type: pointerUpEquipmentElement?.getAttribute(
+      //         "data-equipmenttype",
+      //       ) as inventoryItemTypes,
+      //     }),
+      //   );
+      // }
     };
 
     const pointerClickHandler = (e: MouseEvent) => {
@@ -282,6 +346,7 @@ const PointerMain = () => {
 
       if (closeLevelUpMenu) {
         console.log("closeLevelUpMenu");
+        dispatch(ReactThreeFiberGameActions.deniedPlayersStatChange());
         dispatch(ReactThreeFiberGameActions.setShowLevelUpMenuStatus(false));
       }
     };

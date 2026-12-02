@@ -616,3 +616,14 @@ export enum StatType {
   Damage = "damage",
   HP = "HP",
 }
+export enum PointerDownType {
+  Inventory = "inventory",
+  Equipment = "equipment",
+  LevelUp = "levelUp",
+  SetStat = "setStat",
+  ApplyCancelLevelUp = "applyCancelLevelUp",
+}
+export enum PointerUpType {
+  Equipment = "equipment",
+  Inventory = "inventory",
+}

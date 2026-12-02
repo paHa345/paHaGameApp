@@ -111,6 +111,7 @@ const Houses = () => {
   const { scene } = useGLTF("./models/Houses/house_20.glb");
   const instancedMeshRef = useRef<THREE.InstancedMesh>(null);
   const sphereComputed = useRef(false);
+  const framesToWait = useRef(3); // подождать 3 кадра
 
   const { geometry, material } = useMemo(() => {
     if (!scene) return { geometry: null, material: null };
@@ -157,8 +158,6 @@ const Houses = () => {
       "rotation-y": Math.random() * 4,
     }));
   }, []);
-
-  const framesToWait = useRef(3); // подождать 3 кадра
 
   useFrame(() => {
     if (framesToWait.current < 0) return;
