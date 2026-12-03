@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { CameraProps, Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Leva, useControls } from "leva";
@@ -87,39 +87,6 @@ const ReactThreeFiberMain = () => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
-
-  function RotatingBox() {
-    const meshRef = useRef<THREE.Mesh>(null);
-
-    useFrame((_, delta) => {
-      if (!meshRef.current) return;
-      meshRef.current.rotation.x += delta * 0.5;
-      meshRef.current.rotation.y += delta * 0.3;
-    });
-
-    return (
-      <mesh ref={meshRef} castShadow>
-        <boxGeometry args={[1.5, 1.5, 1.5]} />
-        <meshStandardMaterial color="orange" />
-      </mesh>
-    );
-  }
-
-  // --- Фигура для маленького View-превью ---
-  function RotatingTorusKnot() {
-    const meshRef = useRef<THREE.Mesh>(null);
-
-    useFrame((_, delta) => {
-      if (!meshRef.current) return;
-      meshRef.current.rotation.y += delta;
-    });
-    return (
-      <mesh ref={meshRef}>
-        <torusKnotGeometry args={[0.4, 0.15, 100, 16]} />
-        <meshStandardMaterial color="hotpink" metalness={0.6} roughness={0.3} />
-      </mesh>
-    );
-  }
 
   // const canvasClickHandler = (e: React.PointerEvent) => {
   //   e.preventDefault();

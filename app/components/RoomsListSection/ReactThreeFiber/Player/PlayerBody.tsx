@@ -14,6 +14,7 @@ import GameMenu from "../Interface/GameMenu";
 import RightHandWeapon from "./RightHandWeapon";
 import LeftHandShield from "./LeftHandShield";
 import { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { ModelInstance } from "../PlayerModelInstance";
 
 interface IPlayerBodyProps {
   userMain: React.RefObject<THREE.Mesh<
@@ -56,16 +57,20 @@ const PlayerBody = ({ userMain, body, playerModelRef, player }: IPlayerBodyProps
           <group
           // rotation-y={rotationPlayerModel}
           >
-            <primitive
+            {/* <primitive
               ref={playerModelRef}
-              position={[0, -0.6, 0]}
               object={player.scene}
+              position={[0, -0.6, 0]}
               scale={0.4}
               castShadow
               dispose={null}
-            >
-              {/* <meshBasicMaterial map={playerTexture} /> */}
-            </primitive>
+            > </primitive> */}
+            <ModelInstance
+              position={[0, -0.6, 0]}
+              playerModelRef={playerModelRef}
+              playerModelScale={0.4}
+            ></ModelInstance>
+            {/* <meshBasicMaterial map={playerTexture} /> */}
             <Suspense fallback={null}>
               {createPortal(<RightHandWeapon></RightHandWeapon>, player.nodes["arm-right"])}
               {createPortal(<LeftHandShield></LeftHandShield>, player.nodes["arm-left"])}
