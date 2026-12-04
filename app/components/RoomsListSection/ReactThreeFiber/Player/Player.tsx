@@ -57,6 +57,7 @@ const Player = () => {
   const lastAnim: any = useRef(null);
 
   const player = useGLTF("./models/characters/2/character-a.glb", true);
+
   for (const name in player.nodes) {
     player.nodes[name].castShadow = true;
   }

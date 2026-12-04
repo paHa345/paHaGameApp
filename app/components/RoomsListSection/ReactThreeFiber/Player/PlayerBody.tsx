@@ -57,19 +57,21 @@ const PlayerBody = ({ userMain, body, playerModelRef, player }: IPlayerBodyProps
           <group
           // rotation-y={rotationPlayerModel}
           >
-            {/* <primitive
+            <primitive
               ref={playerModelRef}
               object={player.scene}
               position={[0, -0.6, 0]}
               scale={0.4}
               castShadow
               dispose={null}
-            > </primitive> */}
-            <ModelInstance
+            >
+              {" "}
+            </primitive>
+            {/* <ModelInstance
               position={[0, -0.6, 0]}
               playerModelRef={playerModelRef}
               playerModelScale={0.4}
-            ></ModelInstance>
+            ></ModelInstance> */}
             {/* <meshBasicMaterial map={playerTexture} /> */}
             <Suspense fallback={null}>
               {createPortal(<RightHandWeapon></RightHandWeapon>, player.nodes["arm-right"])}

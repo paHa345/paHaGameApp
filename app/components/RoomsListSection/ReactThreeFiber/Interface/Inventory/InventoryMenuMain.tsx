@@ -22,7 +22,7 @@ const InventoryMenuMain = ({ isMobile }: IInventoryMenuProps) => {
         <img
           //   height={isMobile ? 400 : 800}
           //   width={isMobile ? 400 : 800}
-          src="/RPGUI/InventoryMainMenu_002.png"
+          src="/RPGUI/InventoryMainMenu_003.png"
           alt=""
         />
         {/* Player Stats */}

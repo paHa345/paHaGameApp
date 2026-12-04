@@ -69,7 +69,7 @@ const InventoryMain = () => {
           borderRadius: 8,
           overflow: "hidden",
         }}
-        className={` absolute top-[5%] left-[30%] w-[200px] h-[300px]`}
+        className={` absolute top-[9%] xl:top-[9%] left-[70%] xl:left-[67.5%] w-[150px] xl:w-[200px] h-[180px] xl:h-[260px]`}
       >
         <color attach="background" args={["#222"]} />
 
