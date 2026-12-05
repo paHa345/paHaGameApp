@@ -22,7 +22,8 @@ const InventoryMain = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [subscribeKeys, getKeys] = useKeyboardControls();
   const showInventory = useSelector(
-    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.showInventory,
+    (state: IReactThreeFiberGameSlice) =>
+      state.ReactThreeFiberGameState.showInventory,
   );
   const playerModelRef = useRef<THREE.Mesh>(null);
 
@@ -48,7 +49,9 @@ const InventoryMain = () => {
       },
       (value) => {
         if (value) {
-          dispatch(ReactThreeFiberGameActions.setShowHideInventory(!showInventory));
+          dispatch(
+            ReactThreeFiberGameActions.setShowHideInventory(!showInventory),
+          );
 
           // showInventory ? console.log("HideInventory") : console.log("ShowInventory");
         }
@@ -61,7 +64,9 @@ const InventoryMain = () => {
   }, [showInventory]);
   return (
     <>
-      {showInventory && <InventoryMenuMain isMobile={isMobile}></InventoryMenuMain>}
+      {showInventory && (
+        <InventoryMenuMain isMobile={isMobile}></InventoryMenuMain>
+      )}
       <View
         index={1}
         visible={showInventory}
@@ -69,7 +74,7 @@ const InventoryMain = () => {
           borderRadius: 8,
           overflow: "hidden",
         }}
-        className={` absolute top-[9%] xl:top-[9%] left-[70%] xl:left-[67.5%] w-[150px] xl:w-[200px] h-[180px] xl:h-[260px]`}
+        className={` absolute top-[6%] xl:top-[9%] right-[15%] xl:right-[18%]  w-[150px] xl:w-[200px] h-[180px] xl:h-[260px]`}
       >
         <color attach="background" args={["#222"]} />
 

@@ -6,10 +6,12 @@ import styles from "./EquipmentMain.module.css";
 
 const EquipmentMain = () => {
   const playersEquipment = useSelector(
-    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerItems.equipment,
+    (state: IReactThreeFiberGameSlice) =>
+      state.ReactThreeFiberGameState.playerItems.equipment,
   );
   const selectedEl = useSelector(
-    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerItems.selectedItem,
+    (state: IReactThreeFiberGameSlice) =>
+      state.ReactThreeFiberGameState.playerItems.selectedItem,
   );
   return (
     <>
@@ -92,7 +94,9 @@ const EquipmentMain = () => {
       {/* Armour */}
       <div
         data-equipmenttype={`${inventoryItemTypes.Armour}`}
-        className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Helmet ? `${styles.selected}` : ""} equipmentContainer right-[181px] top-[85px] w-[70px] h-[83px] xl:right-[270px] xl:top-[130px]  xl:h-[120px] xl:w-[110px] absolute overflow-hidden `}
+        className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Helmet ? `${styles.selected}` : ""} 
+        equipmentContainer right-[14%] top-[25%] w-[70px] h-[83px] 
+        xl:right-[14%] xl:top-[25%]  xl:h-[120px] xl:w-[110px] absolute overflow-hidden `}
       >
         <img
           className={` h-[500%] relative max-w-none top-[-340px] left-[-108px] xl:h-[600%]  xl:top-[-590px] xl:left-[-194px]`}
