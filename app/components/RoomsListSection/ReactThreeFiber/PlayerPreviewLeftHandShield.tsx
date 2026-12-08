@@ -4,12 +4,11 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useSelector } from "react-redux";
 import * as THREE from "three";
 
-const PlayerPreviewLeftHandShield = () => {
-  const shieldModelName = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.playerItems.equipment.shield.modelName,
-  );
+interface ILeftHandShield {
+  shieldModelName: string | undefined;
+}
 
+const PlayerPreviewLeftHandShield = ({ shieldModelName }: ILeftHandShield) => {
   if (!shieldModelName) return null;
 
   return <LeftHandShieldModel key={shieldModelName} modelName={shieldModelName} />;
@@ -20,7 +19,7 @@ type ShieldModelProps = { modelName: string };
 const LeftHandShieldModel = ({ modelName }: ShieldModelProps) => {
   const { scene } = useGLTF(`./models/Shields/${modelName}.glb`);
   const colorMap = useTexture("./models/Shields/Texture_MAp_shields.png");
-  const meshRef = useRef<THREE.Mesh>(null);
+  const meshRef = useRef<THREE.Object3D>(null);
 
   const mesh = useMemo(() => scene.clone(), [scene]);
   const material = useMemo(() => new THREE.MeshStandardMaterial({ map: colorMap }), [colorMap]);

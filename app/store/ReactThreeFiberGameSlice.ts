@@ -496,6 +496,7 @@ export interface IReactThreeFiberGameSlice {
      */
     showInventory: boolean;
     showLevelUpMenu: boolean;
+    previewModelRotation: "left" | "right" | null;
   };
 }
 
@@ -622,6 +623,7 @@ interface IReactThreeFiberGameState {
   }[];
   showInventory: boolean;
   showLevelUpMenu: boolean;
+  previewModelRotation: "left" | "right" | null;
 }
 
 const initReactThreeFiberGameState: IReactThreeFiberGameState = {
@@ -893,6 +895,7 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
   ],
   showInventory: false,
   showLevelUpMenu: false,
+  previewModelRotation: null,
 };
 
 export const ReactThreeFiberGameSlice = createSlice({
@@ -1594,6 +1597,15 @@ export const ReactThreeFiberGameSlice = createSlice({
       state.playerStat.temporalDamage = 0;
       state.playerStat.temporalDefence = 0;
       state.playerStat.temporalHP = 0;
+    },
+    setPreviewModelRotation(
+      state,
+      action: {
+        payload: { direction: "left" | "right" | null };
+        type: string;
+      },
+    ) {
+      state.previewModelRotation = action.payload.direction;
     },
   },
 });

@@ -1,17 +1,55 @@
 import { View } from "@react-three/drei";
-import React from "react";
+import React, { useRef } from "react";
+import * as THREE from "three";
+
+import { ModelInstance } from "../../PlayerModelInstance";
+import { useFrame } from "@react-three/fiber";
+import { useSelector } from "react-redux";
+import { IReactThreeFiberGameSlice } from "@/app/store/ReactThreeFiberGameSlice";
 
 const PlayerModelMain = () => {
-  return (
-    <div className=" top-[10%] left-[30%] absolute h-1/3 w-1/5">
-      <View style={{ width: "100%", height: "100%" }}>
-        {/* <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} />
+  const playerModelRef = useRef<THREE.Object3D>(null);
 
-        <boxGeometry />
-        <meshStandardMaterial color={"yellow"} /> */}
-      </View>
-    </div>
+  const previewModelRotationDirection = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.previewModelRotation,
+  );
+
+  const shieldModelName = useSelector(
+    (state: IReactThreeFiberGameSlice) =>
+      state.ReactThreeFiberGameState.playerItems.equipment.shield.modelName,
+  );
+
+  const swordModelName = useSelector(
+    (state: IReactThreeFiberGameSlice) =>
+      state.ReactThreeFiberGameState.playerItems.equipment.weapon.modelName,
+  );
+
+  useFrame((state, delta) => {
+    if (!playerModelRef.current) return;
+    if (previewModelRotationDirection === null) return;
+
+    switch (previewModelRotationDirection) {
+      case "left": {
+        playerModelRef.current.rotation.y -= Math.PI * delta;
+        break;
+      }
+      case "right": {
+        playerModelRef.current.rotation.y += Math.PI * delta;
+        break;
+      }
+    }
+  });
+  return (
+    <>
+      <ModelInstance
+        position={[0, -2.5, 0]}
+        playerModelRef={playerModelRef}
+        playerModelScale={2}
+        animationName={"walk"}
+        rightArmSwordModelName={swordModelName}
+        leftArmShieldModelName={shieldModelName}
+      ></ModelInstance>
+    </>
   );
 };
 

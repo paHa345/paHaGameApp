@@ -1,39 +1,44 @@
 import { useGLTF, Clone, useAnimations } from "@react-three/drei";
+import { clone as skeletonClone } from "three/examples/jsm/utils/SkeletonUtils.js";
+
 import { createPortal, useFrame } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import PlayerPreviewRightHandSword from "./PlayerPreviewRightHandSword";
 import PlayerPreviewLeftHandShield from "./PlayerPreviewLeftHandShield";
 
 interface IModelInstanceProp {
   position: [number, number, number];
-  playerModelRef: React.RefObject<THREE.Mesh<
-    THREE.BufferGeometry<THREE.NormalBufferAttributes, THREE.BufferGeometryEventMap>,
-    THREE.Material | THREE.Material[],
-    THREE.Object3DEventMap
-  > | null>;
+  playerModelRef: React.RefObject<THREE.Object3D<THREE.Object3DEventMap> | null>;
   playerModelScale: number;
   animationName?: string; // какую анимацию играть
   playing?: boolean; // пауза/плей
+  rightArmSwordModelName: string | undefined;
+  leftArmShieldModelName: string | undefined;
 }
 
-export function ModelInstance({ position, playerModelRef, playerModelScale }: IModelInstanceProp) {
+export function ModelInstance({
+  position,
+  playerModelRef,
+  playerModelScale,
+  animationName = "idle",
+  rightArmSwordModelName,
+  leftArmShieldModelName,
+}: IModelInstanceProp) {
   const { scene, nodes, animations } = useGLTF("./models/characters/2/character-a.glb", true);
 
   //   for (const name in nodes) {
   //     nodes[name].castShadow = true;
   //   }
 
-  const clonedScene = useMemo(() => scene.clone(), [scene]);
+  const clonedScene = useMemo(() => skeletonClone(scene), [scene]);
   const { actions, names } = useAnimations(animations, clonedScene);
 
   const rightArm = useMemo(() => clonedScene.getObjectByName("arm-right") ?? null, [clonedScene]);
   const leftArm = useMemo(() => clonedScene.getObjectByName("arm-left") ?? null, [clonedScene]);
 
   useEffect(() => {
-    // ✅ выбираем клип по имени, с fallback
-
-    const action = actions[animations[2]?.name];
+    const action = actions[animationName];
     if (!action) return;
 
     // ✅ запуск без stop/fadeOut
@@ -57,8 +62,18 @@ export function ModelInstance({ position, playerModelRef, playerModelScale }: IM
       />
       {rightArm && leftArm && (
         <Suspense fallback={null}>
-          ({createPortal(<PlayerPreviewRightHandSword></PlayerPreviewRightHandSword>, rightArm)})
-          {createPortal(<PlayerPreviewLeftHandShield></PlayerPreviewLeftHandShield>, leftArm)}
+          {createPortal(
+            <PlayerPreviewRightHandSword
+              swordModelName={rightArmSwordModelName}
+            ></PlayerPreviewRightHandSword>,
+            rightArm,
+          )}
+          {createPortal(
+            <PlayerPreviewLeftHandShield
+              shieldModelName={leftArmShieldModelName}
+            ></PlayerPreviewLeftHandShield>,
+            leftArm,
+          )}
         </Suspense>
       )}
     </>

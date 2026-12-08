@@ -145,6 +145,15 @@ const PointerMain = () => {
 
           break;
         }
+        if (element.classList.contains("rotateButton") && element.getAttribute("data-rotation")) {
+          dispatch(
+            ReactThreeFiberGameActions.setPreviewModelRotation({
+              direction: element.getAttribute("data-rotation") as "left" | "right",
+            }),
+          );
+
+          break;
+        }
       }
 
       if (!pointerDownCurrentElRef.current) return;
@@ -230,6 +239,11 @@ const PointerMain = () => {
       // setMovePointerStatus(false);
       pointerUpContainerTypeRef.current = null;
       pointerUpCurrentElRef.current = null;
+      dispatch(
+        ReactThreeFiberGameActions.setPreviewModelRotation({
+          direction: null,
+        }),
+      );
       dispatch(ReactThreeFiberGameActions.setMovePointerStatus(false));
 
       dispatch(ReactThreeFiberGameActions.setPointerClickCoords({ x: 0, y: 0 }));
@@ -289,41 +303,6 @@ const PointerMain = () => {
           break;
         }
       }
-
-      // const pointerUpEquipmentElement = document
-      //   .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-      //   .find((el) => {
-      //     return el.classList.contains("equipmentContainer");
-      //   });
-      // const inventoryContainer = document
-      //   .elementsFromPoint(coordsRef.current.x, coordsRef.current.y)
-      //   .find((el) => {
-      //     return el.classList.contains("inventoryContainer");
-      //   });
-      // if (inventoryContainer) {
-      //   dispatch(ReactThreeFiberGameActions.addDragItemToInventory());
-      // }
-      // if (!pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
-      //   dispatch(ReactThreeFiberGameActions.clearDragItemContainer());
-      // }
-      // if (pointerUpEquipmentElement?.getAttribute("data-equipmenttype")) {
-      //   dispatch(
-      //     ReactThreeFiberGameActions.addDragItemToEquipment({
-      //       addedEquipmentType: pointerUpEquipmentElement?.getAttribute(
-      //         "data-equipmenttype",
-      //       ) as inventoryItemTypes,
-      //     }),
-      //   );
-
-      //   dispatch(
-      //     ReactThreeFiberGameActions.setSelectedItem({
-      //       position: "equipment",
-      //       type: pointerUpEquipmentElement?.getAttribute(
-      //         "data-equipmenttype",
-      //       ) as inventoryItemTypes,
-      //     }),
-      //   );
-      // }
     };
 
     const pointerClickHandler = (e: MouseEvent) => {

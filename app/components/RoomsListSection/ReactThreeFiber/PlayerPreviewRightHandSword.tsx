@@ -4,12 +4,11 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { useSelector } from "react-redux";
 import * as THREE from "three";
 
-const PlayerPreviewRightHandSword = () => {
-  const swordModelName = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.playerItems.equipment.weapon.modelName,
-  );
+interface IRightHandSword {
+  swordModelName: string | undefined;
+}
 
+const PlayerPreviewRightHandSword = ({ swordModelName }: IRightHandSword) => {
   if (!swordModelName) return null;
 
   // key на КОМПОНЕНТЕ, а не на primitive
@@ -21,6 +20,7 @@ type WeaponModelProps = { modelName: string };
 const RightHandWeaponModel = ({ modelName }: WeaponModelProps) => {
   const { scene } = useGLTF(`./models/Swords/${modelName}.glb`);
   const colorMap = useTexture("./models/Swords/Texture_MAp_sword.png");
+  const meshRef = useRef<THREE.Object3D>(null);
 
   const mesh = useMemo(() => scene.clone(), [scene]);
   const material = useMemo(() => new THREE.MeshStandardMaterial({ map: colorMap }), [colorMap]);
@@ -29,6 +29,7 @@ const RightHandWeaponModel = ({ modelName }: WeaponModelProps) => {
 
   return (
     <primitive
+      ref={meshRef}
       object={mesh}
       scale-x={2}
       scale-y={1.5}
