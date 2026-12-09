@@ -11,7 +11,7 @@ interface IModelInstanceProp {
   position: [number, number, number];
   playerModelRef: React.RefObject<THREE.Object3D<THREE.Object3DEventMap> | null>;
   playerModelScale: number;
-  animationName?: string; // какую анимацию играть
+  animationName: string; // какую анимацию играть
   playing?: boolean; // пауза/плей
   rightArmSwordModelName: string | undefined;
   leftArmShieldModelName: string | undefined;
@@ -21,7 +21,7 @@ export function ModelInstance({
   position,
   playerModelRef,
   playerModelScale,
-  animationName = "idle",
+  animationName,
   rightArmSwordModelName,
   leftArmShieldModelName,
 }: IModelInstanceProp) {
@@ -47,7 +47,7 @@ export function ModelInstance({
     return () => {
       action.fadeOut(0.1);
     };
-  }, [actions, names]);
+  }, [actions, names, animationName]);
 
   return (
     <>

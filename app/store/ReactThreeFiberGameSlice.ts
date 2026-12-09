@@ -497,6 +497,7 @@ export interface IReactThreeFiberGameSlice {
     showInventory: boolean;
     showLevelUpMenu: boolean;
     previewModelRotation: "left" | "right" | null;
+    previewModelAnimation: "idle" | "walk";
   };
 }
 
@@ -624,6 +625,7 @@ interface IReactThreeFiberGameState {
   showInventory: boolean;
   showLevelUpMenu: boolean;
   previewModelRotation: "left" | "right" | null;
+  previewModelAnimation: "idle" | "walk";
 }
 
 const initReactThreeFiberGameState: IReactThreeFiberGameState = {
@@ -896,6 +898,7 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
   showInventory: false,
   showLevelUpMenu: false,
   previewModelRotation: null,
+  previewModelAnimation: "idle",
 };
 
 export const ReactThreeFiberGameSlice = createSlice({
@@ -1606,6 +1609,16 @@ export const ReactThreeFiberGameSlice = createSlice({
       },
     ) {
       state.previewModelRotation = action.payload.direction;
+    },
+    setPreviewModelAnimation(
+      state,
+      action: {
+        payload: { animationName: "idle" | "walk" };
+        type: string;
+      },
+    ) {
+      console.log(action.payload.animationName);
+      state.previewModelAnimation = action.payload.animationName;
     },
   },
 });

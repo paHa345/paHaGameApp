@@ -57,15 +57,6 @@ const ReactThreeFiberMain = () => {
     performanceMonitoring: true,
   });
 
-  // useEffect(() => {
-  //   document.addEventListener("mousemove", (e) => {
-  //     if (document.pointerLockElement && document) {
-  //       console.log(e.movementX);
-  //       //   console.log(e.movementY);
-  //     }
-  //   });
-  // });
-
   useEffect(() => {
     dispatch(
       ReactThreeFiberGameActions.setWindowHeightWidth({
@@ -88,19 +79,6 @@ const ReactThreeFiberMain = () => {
     };
   }, []);
 
-  // const canvasClickHandler = (e: React.PointerEvent) => {
-  //   e.preventDefault();
-  //   // dispatch(ReactThreeFiberGameActions.setPlayerStartAttack());
-  //   //левый клик
-  //   if (e.button === 0) {
-  //     dispatch(setStartAttackStatus({ page: 1, gameType: "werwer" }));
-  //   }
-  //   //правый клик
-  //   if (e.button === 2) {
-  //     dispatch(setStartBlockAction({ id: "player" }));
-  //   }
-  // };
-
   return (
     <>
       <div ref={container} className=" pt-5 h-full w-full absolute">
@@ -119,12 +97,35 @@ const ReactThreeFiberMain = () => {
             { name: "showInventoryButton", keys: ["KeyI"] },
           ]}
         >
-          <View index={0} style={{ position: "absolute", inset: 0, pointerEvents: "all" }}>
-            <CanvasClickHandler></CanvasClickHandler>
-            <fog attach="fog" args={["white", 20, 50]} />
-            <Experience></Experience>
-            {performanceMonitoring && <PerfMonitor position="top-left" />}
-          </View>
+          <div
+            style={{
+              position: "relative",
+              width: 800,
+              height: 600,
+              margin: "auto",
+            }}
+          >
+            <View index={0} style={{ position: "absolute", inset: 0, pointerEvents: "all" }}>
+              <CanvasClickHandler></CanvasClickHandler>
+              <fog attach="fog" args={["white", 20, 50]} />
+              <Experience></Experience>
+              {performanceMonitoring && <PerfMonitor position="top-left" />}
+            </View>
+
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: 10,
+                pointerEvents: "none",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <Interface />
+              <PlayerHealthPanel />
+            </div>
+          </div>
 
           {eventSource && (
             <Canvas
@@ -142,19 +143,12 @@ const ReactThreeFiberMain = () => {
               className=" touch-none"
               shadows
               flat
-              // camera={{
-              //   fov: 45,
-              //   near: 0.1,
-              //   far: 200,
-              //   position: [-4, 3, 6],
-              // }}
             >
               <View.Port></View.Port>
             </Canvas>
           )}
-
-          <Interface></Interface>
-          <PlayerHealthPanel></PlayerHealthPanel>
+          {/* <Interface></Interface>
+          <PlayerHealthPanel></PlayerHealthPanel> */}
         </KeyboardControls>
         {/* <PreloadModelsComponent></PreloadModelsComponent> */}
       </div>

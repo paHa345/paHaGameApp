@@ -154,6 +154,15 @@ const PointerMain = () => {
 
           break;
         }
+        if (element.classList.contains("animateButton") && element.getAttribute("data-animation")) {
+          dispatch(
+            ReactThreeFiberGameActions.setPreviewModelAnimation({
+              animationName: element.getAttribute("data-animation") as "idle" | "walk",
+            }),
+          );
+
+          break;
+        }
       }
 
       if (!pointerDownCurrentElRef.current) return;

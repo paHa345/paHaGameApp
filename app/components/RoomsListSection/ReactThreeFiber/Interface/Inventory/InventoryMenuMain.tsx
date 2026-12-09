@@ -11,6 +11,7 @@ import LevelUpMenuMain from "../LevelUpMenu/LevelUpMenuMain";
 import PlayerModelMain from "./PlayerModelMain";
 import { OrbitControls, View } from "@react-three/drei";
 import RotatePreviewModelButtons from "./RotatePreviewModelButtons";
+import AnimationPreviewModelButtons from "./AnimationPreviewModelButton";
 
 interface IInventoryMenuProps {
   isMobile: boolean;
@@ -34,6 +35,8 @@ const InventoryMenuMain = ({ isMobile }: IInventoryMenuProps) => {
         <EquipmentMain></EquipmentMain>
         {/* Rotate model button */}
         <RotatePreviewModelButtons></RotatePreviewModelButtons>
+        {/* Animation model buttons */}
+        <AnimationPreviewModelButtons></AnimationPreviewModelButtons>
 
         {/* Inventory */}
         <Inventory></Inventory>

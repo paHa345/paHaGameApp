@@ -24,6 +24,10 @@ const PlayerModelMain = () => {
       state.ReactThreeFiberGameState.playerItems.equipment.weapon.modelName,
   );
 
+  const animationName = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.previewModelAnimation,
+  );
+
   useFrame((state, delta) => {
     if (!playerModelRef.current) return;
     if (previewModelRotationDirection === null) return;
@@ -45,7 +49,7 @@ const PlayerModelMain = () => {
         position={[0, -2.5, 0]}
         playerModelRef={playerModelRef}
         playerModelScale={2}
-        animationName={"walk"}
+        animationName={animationName}
         rightArmSwordModelName={swordModelName}
         leftArmShieldModelName={shieldModelName}
       ></ModelInstance>
