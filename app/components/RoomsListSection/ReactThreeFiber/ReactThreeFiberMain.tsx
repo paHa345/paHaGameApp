@@ -14,16 +14,16 @@ import {
   View,
 } from "@react-three/drei";
 import Interface from "./Interface/Interface";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch } from "@/app/store";
 import {
+  IReactThreeFiberGameSlice,
   ReactThreeFiberGameActions,
   setStartAttackStatus,
   setStartBlockAction,
   stopPlayerThrowBarrelAndCalculateImpact,
 } from "@/app/store/ReactThreeFiberGameSlice";
 import PreloadModelsComponent from "./PreloadModelsComponent";
-import PlayerHealthPanel from "./Player/PlayerHealthPanel";
 import CanvasClickHandler from "./CanvasClickHandler";
 import { useFrame } from "@react-three/fiber";
 
@@ -39,6 +39,10 @@ const ReactThreeFiberMain = () => {
   useEffect(() => {
     if (container.current) setEventSource(container.current);
   }, []);
+
+  const userResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
 
   // useEffect(() => {
   //   if (canvasRef !== null) {
@@ -98,32 +102,34 @@ const ReactThreeFiberMain = () => {
           ]}
         >
           <div
+            ref={container}
             style={{
+              // Этот div теперь отвечает только за позиционирование View
               position: "relative",
-              width: 800,
-              height: 600,
-              margin: "auto",
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              overflow: "hidden",
             }}
           >
-            <View index={0} style={{ position: "absolute", inset: 0, pointerEvents: "all" }}>
-              <CanvasClickHandler></CanvasClickHandler>
-              <fog attach="fog" args={["white", 20, 50]} />
-              <Experience></Experience>
-              {performanceMonitoring && <PerfMonitor position="top-left" />}
-            </View>
-
+            {/* Контейнер для View, который мы будем масштабировать */}
             <div
+              id="game-view-container"
               style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: 10,
-                pointerEvents: "none",
-                display: "flex",
-                flexDirection: "column",
+                width: `${userResolution.width}px`, // ← ваше фиксированное разрешение
+                height: `${userResolution.height}px`,
+                transformOrigin: "center center", // масштабирование из центра
+                // transform будет задаваться динамически
               }}
             >
-              <Interface />
-              <PlayerHealthPanel />
+              <View index={0} style={{ width: "100%", height: "100%", pointerEvents: "all" }}>
+                <CanvasClickHandler />
+                <fog attach="fog" args={["white", 20, 50]} />
+                <Experience />
+                {performanceMonitoring && <PerfMonitor position="top-left" />}
+              </View>
             </div>
           </div>
 
@@ -147,8 +153,7 @@ const ReactThreeFiberMain = () => {
               <View.Port></View.Port>
             </Canvas>
           )}
-          {/* <Interface></Interface>
-          <PlayerHealthPanel></PlayerHealthPanel> */}
+          <Interface></Interface>
         </KeyboardControls>
         {/* <PreloadModelsComponent></PreloadModelsComponent> */}
       </div>

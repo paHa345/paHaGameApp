@@ -26,15 +26,6 @@ const InventoryMain = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.showInventory,
   );
 
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 1024);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
   useEffect(() => {
     const unsubscribeThrowObject = subscribeKeys(
       (state) => {
@@ -55,7 +46,7 @@ const InventoryMain = () => {
   }, [showInventory]);
   return (
     <>
-      {showInventory && <InventoryMenuMain isMobile={isMobile}></InventoryMenuMain>}
+      {showInventory && <InventoryMenuMain></InventoryMenuMain>}
 
       <View
         index={1}

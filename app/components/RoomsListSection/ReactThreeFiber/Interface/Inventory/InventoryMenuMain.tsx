@@ -13,20 +13,11 @@ import { OrbitControls, View } from "@react-three/drei";
 import RotatePreviewModelButtons from "./RotatePreviewModelButtons";
 import AnimationPreviewModelButtons from "./AnimationPreviewModelButton";
 
-interface IInventoryMenuProps {
-  isMobile: boolean;
-}
-
-const InventoryMenuMain = ({ isMobile }: IInventoryMenuProps) => {
+const InventoryMenuMain = () => {
   return (
     <div>
       <div className=" w-[400px] h-[330px]  lg:w-[500px] lg:h-[412px] xl:w-[600px] xl:h-[495px] overflow-hidden absolute top-[40px] right-[20px] lg:top-[60px] lg:right-[40px] ">
-        <img
-          //   height={isMobile ? 400 : 800}
-          //   width={isMobile ? 400 : 800}
-          src="/RPGUI/InventoryMainMenu_003.png"
-          alt=""
-        />
+        <img src="/RPGUI/InventoryMainMenu_003.png" alt="" />
         {/* Player Stats */}
         <PlayerStats></PlayerStats>
         {/* Level Up Icon */}

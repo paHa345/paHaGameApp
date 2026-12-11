@@ -10,7 +10,7 @@ import { useControls } from "leva";
 import React, { memo, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import * as THREE from "three";
-import GameMenu from "../Interface/GameMenu";
+import GameMenu from "../Interface/StartGameMenu/GameMenu";
 import UpdateMouseCoordsAndCameraPosition from "../UpdateMouseCoordsAndCameraPosition";
 import PlayerAnimationsController from "./PlayerAnimationsController";
 import RightHandWeapon from "./RightHandWeapon";
@@ -147,13 +147,6 @@ const Player = () => {
           cameraInitialized={cameraInitialized}
         ></ChaseCamera>
         <MouseCoordsHandler yaw={yaw} pitch={pitch}></MouseCoordsHandler>
-        {/* <UpdateMouseCoordsAndCameraPosition
-          cameraPoint={cameraPoint}
-          dir={dir}
-          playerBody={body}
-          targetPos={targetPos}
-          desiredPos={desiredPos}
-        ></UpdateMouseCoordsAndCameraPosition> */}
         <PlayerAnimationsController player={player}></PlayerAnimationsController>
         <SetPlayerPickUpObjectStatus></SetPlayerPickUpObjectStatus>
         <PlayerPickUpObjectHandler></PlayerPickUpObjectHandler>

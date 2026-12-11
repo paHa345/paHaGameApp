@@ -10,7 +10,7 @@ import React, { Suspense } from "react";
 import { createPortal } from "@react-three/fiber";
 import { useSelector } from "react-redux";
 import * as THREE from "three";
-import GameMenu from "../Interface/GameMenu";
+import GameMenu from "../Interface/StartGameMenu/GameMenu";
 import RightHandWeapon from "./RightHandWeapon";
 import LeftHandShield from "./LeftHandShield";
 import { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";

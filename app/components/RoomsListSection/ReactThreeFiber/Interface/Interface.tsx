@@ -14,22 +14,24 @@ import InventoryMain from "./Inventory/InventoryMain";
 import PointerMain from "./InterfacePointer/PointerMain";
 import MoveButtonElMain from "./MoveButtonEl/MoveButtonElMain";
 import LevelUpMenuMain from "./LevelUpMenu/LevelUpMenuMain";
+import StartGameMenuMain from "./StartGameMenu/StartGameMenuMain";
+import PlayerHealthPanel from "./PlayerHealthXPPanel/PlayerHealthPanel";
 
-const BebasNeue = localFont({
-  src: "../../../../../public/fonts/BebasNeue-Regular.ttf",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
-const Sol_Kol = localFont({
-  src: "../../../../../public/fonts/Sol_Kol.ttf",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
-const Shonen = localFont({
-  src: "../../../../../public/fonts/Shonen.ttf",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
+// const BebasNeue = localFont({
+//   src: "../../../../../public/fonts/BebasNeue-Regular.ttf",
+//   variable: "--font-geist-mono",
+//   weight: "100 900",
+// });
+// const Sol_Kol = localFont({
+//   src: "../../../../../public/fonts/Sol_Kol.ttf",
+//   variable: "--font-geist-mono",
+//   weight: "100 900",
+// });
+// const Shonen = localFont({
+//   src: "../../../../../public/fonts/Shonen.ttf",
+//   variable: "--font-geist-mono",
+//   weight: "100 900",
+// });
 
 const Interface = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -80,36 +82,14 @@ const Interface = () => {
   //   };
   // }, [phase]);
 
+  // ${Shonen.className}
   return (
-    <div className={`${Shonen.className} fixed top-0 left-0 w-full h-full pointer-events-none`}>
-      {/* Time */}
-      {/* {phase === "playing" && ( */}
-      {/* <div className=" absolute flex justify-center items-center top-20 left-0 w-full">
-        <div
-          ref={time}
-          className=" bg-opacity-20  w-2/3 text-slate-50 text-4xl bg-slate-300 pt-2 text-center "
-        >
-          0.00
-        </div>
-      </div> */}
-      {/* )} */}
-
-      {/* Restart */}
-      {/* {phase === "ended" && (
-        <div
-          onClick={restartButtonHandler}
-          className=" pointer-events-auto cursor-pointer  absolute flex justify-center items-center top-1/4  left-0 w-full"
-        >
-          <div
-            className=" left-0 w-2/3 text-slate-50 text-7xl
-        bg-slate-300 bg-opacity-20 pt-3 text-center "
-          >
-            Заново
-          </div>
-        </div>
-      )} */}
-
-      {/* Inventory Menu */}
+    <div
+      className={`
+     fixed top-0 left-0 w-full h-full pointer-events-none`}
+    >
+      {/* Start Game Main Menu */}
+      <StartGameMenuMain></StartGameMenuMain>
 
       <div className=" pointer-events-auto">
         <InventoryMain></InventoryMain>
@@ -124,6 +104,9 @@ const Interface = () => {
       {/* Controls */}
       <PickUpComponent></PickUpComponent>
       <ThrowObjectComponent></ThrowObjectComponent>
+
+      {/* Player Health XP Panel */}
+      <PlayerHealthPanel></PlayerHealthPanel>
     </div>
   );
 };

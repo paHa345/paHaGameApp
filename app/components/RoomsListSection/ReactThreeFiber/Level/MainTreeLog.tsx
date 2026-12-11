@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 const MainTreeLog = () => {
+  console.log("TreeLogs MOUNT");
   const treeLogsArr = [
     {
       id: "treeLog1",
@@ -60,43 +61,6 @@ const MainTreeLog = () => {
     });
 
     const instancedMeshRef = useRef<any>(null);
-
-    const bodies = React.useRef<any>([]);
-    // const { world } = useRapier();
-
-    // useEffect(() => {
-    //   bodies.current = [];
-    //   for (let i = 0; i < treeLogsArr.length; i++) {
-    //     const x = (i % 5) * 4 - 4;
-    //     const z = Math.floor(i / 5) * 4 - 4;
-    //   }
-    // }, []);
-
-    // const dummy = useMemo(() => new THREE.Object3D(), []);
-    // const matrices = new Float32Array(treeLogsArr.length * 16);
-    // const matrix = useMemo(() => new THREE.Matrix4(), []);
-
-    // useFrame((state, delta) => {
-    //   if (!instancedMeshRef.current) return;
-    //   if (!instancedRapierBodies.current) return;
-
-    //   for (let i = 0; i < treeLogsArr.length; i++) {
-    //     // const rigidBody = world.getRigidBody()
-    //     const position = instancedRapierBodies.current[i].translation();
-    //     const rotation = instancedRapierBodies.current[i].rotation();
-    //     dummy.position.set(position.x, position.y, position.z);
-    //     dummy.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
-
-    //     dummy.updateMatrix();
-
-    //     // Записываем 16 чисел подряд, начиная с позиции i * 16
-    //     //   dummy.matrix.toArray(matrices, i * 16);
-
-    //     instancedMeshRef.current.setMatrixAt(i, matrix.copy(dummy.matrix));
-    //   }
-
-    //   instancedMeshRef.current.instanceMatrix.needsUpdate = true;
-    // });
 
     return (
       <>

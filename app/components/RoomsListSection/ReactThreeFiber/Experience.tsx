@@ -116,17 +116,10 @@ const Experience = () => {
     dispatch(ReactThreeFiberGameActions.calculatePlayerExtraStats());
   });
 
-  const blocksCount = useSelector(
-    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.blocksCount,
-  );
-  const blocksSeed = useSelector(
-    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.blockSeed,
-  );
   return (
     <>
       {/* <OrbitControls makeDefault /> */}
 
-      {/* <color args={["#bdedfc"]} attach={"background"}></color> */}
       <Sky sunPosition={[20, 20, 0]}></Sky>
       <Physics
         //  timeStep={1 / 60} interpolate={true}

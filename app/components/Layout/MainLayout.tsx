@@ -25,7 +25,8 @@ const MainLayout = (props: any) => {
           {pathname !== "/wsGamesRoomList" && pathname !== "/threejsTest" && <Header></Header>}
         </ReduxProvider>
         <main
-          className={` relative text-headerButtonColor ${pathname === "/threejsTest" ? "min-h-[95vh]" : "min-h-[80vh]"}  w-11/12
+          className={` relative text-headerButtonColor 
+            ${pathname === "/threejsTest" ? "min-h-[100vh] w-full" : "min-h-[80vh] w-11/12"}  
           mx-auto`}
         >
           {props.children}

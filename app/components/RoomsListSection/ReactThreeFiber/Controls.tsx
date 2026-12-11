@@ -15,6 +15,10 @@ const Controls = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.gamePauseStatus,
   );
 
+  const userResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   const { gl } = useThree();
 
   useEffect(() => {
@@ -23,11 +27,46 @@ const Controls = () => {
       gl.domElement.requestPointerLock({
         unadjustedMovement: true,
       });
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.error(`Ошибка при переходе в полноэкранный режим: ${err.message}`);
+      });
     }
     if (gamePauseStatus) {
       document.exitPointerLock();
     }
   }, [gamePauseStatus]);
+
+  useEffect(() => {
+    const container = document.getElementById("game-view-container");
+    if (!container) return;
+
+    const updateScale = () => {
+      // Если мы в полноэкранном режиме, масштабируем контейнер под размер экрана
+      if (document.fullscreenElement) {
+        const scale = Math.min(
+          window.innerWidth / userResolution.width,
+          window.innerHeight / userResolution.height,
+        );
+        container.style.transform = `scale(${scale})`;
+      } else {
+        // В обычном режиме возвращаем исходный размер
+        container.style.transform = "scale(1)";
+      }
+    };
+
+    // Слушаем изменения полноэкранного режима
+    document.addEventListener("fullscreenchange", updateScale);
+    // И изменения размера окна (на всякий случай)
+    window.addEventListener("resize", updateScale);
+
+    // Вызываем один раз при монтировании
+    updateScale();
+
+    return () => {
+      document.removeEventListener("fullscreenchange", updateScale);
+      window.removeEventListener("resize", updateScale);
+    };
+  }, [userResolution]);
 
   // useEffect(() => {
   //   const canvas = gl.domElement;

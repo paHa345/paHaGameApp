@@ -98,7 +98,6 @@ const PointerMain = () => {
     const pointerDownHandler = (e: MouseEvent) => {
       if (!showInventory) return;
       e.preventDefault();
-      console.log("Inventory click");
 
       pointerDownContainerTypeRef.current = null;
       pointerDownCurrentElRef.current = null;
@@ -278,8 +277,6 @@ const PointerMain = () => {
         }
       }
 
-      console.log(pointerUpContainerTypeRef);
-
       if (!pointerUpCurrentElRef.current) return;
 
       switch (pointerUpContainerTypeRef.current) {
@@ -333,7 +330,6 @@ const PointerMain = () => {
       }
 
       if (closeLevelUpMenu) {
-        console.log("closeLevelUpMenu");
         dispatch(ReactThreeFiberGameActions.deniedPlayersStatChange());
         dispatch(ReactThreeFiberGameActions.setShowLevelUpMenuStatus(false));
       }

@@ -498,6 +498,10 @@ export interface IReactThreeFiberGameSlice {
     showLevelUpMenu: boolean;
     previewModelRotation: "left" | "right" | null;
     previewModelAnimation: "idle" | "walk";
+    userResolution: {
+      height: number;
+      width: number;
+    };
   };
 }
 
@@ -626,6 +630,10 @@ interface IReactThreeFiberGameState {
   showLevelUpMenu: boolean;
   previewModelRotation: "left" | "right" | null;
   previewModelAnimation: "idle" | "walk";
+  userResolution: {
+    height: number;
+    width: number;
+  };
 }
 
 const initReactThreeFiberGameState: IReactThreeFiberGameState = {
@@ -899,6 +907,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
   showLevelUpMenu: false,
   previewModelRotation: null,
   previewModelAnimation: "idle",
+  userResolution: {
+    height: 768,
+    width: 1024,
+  },
 };
 
 export const ReactThreeFiberGameSlice = createSlice({
@@ -1617,8 +1629,24 @@ export const ReactThreeFiberGameSlice = createSlice({
         type: string;
       },
     ) {
-      console.log(action.payload.animationName);
       state.previewModelAnimation = action.payload.animationName;
+    },
+    setUserResolution(
+      state,
+      action: {
+        payload: {
+          userResolution: {
+            height: string;
+            width: string;
+          };
+        };
+        type: string;
+      },
+    ) {
+      state.userResolution = {
+        height: Number(action.payload.userResolution.height),
+        width: Number(action.payload.userResolution.width),
+      };
     },
   },
 });
