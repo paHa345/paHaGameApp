@@ -36,78 +36,38 @@ import PlayerHealthPanel from "./PlayerHealthXPPanel/PlayerHealthPanel";
 const Interface = () => {
   const dispatch = useDispatch<AppDispatch>();
   useTexture.preload("/RPGUI/InventoryMainMenu_002.png");
-  // const threeState = useThree();
 
-  // const time = useRef<HTMLDivElement>(null);
+  const fullscreenMode = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.fullscreenMode,
+  );
 
-  // const startTime = useSelector(
-  //   (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.startTime,
-  // );
-  // const endTime = useSelector(
-  //   (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.endTime,
-  // );
-
-  // const phase = useSelector(
-  //   (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.phase,
-  // );
-
-  // const startGameButtonHandler = () => {
-  //   threeState.gl.domElement.requestPointerLock();
-  // };
-
-  const restartButtonHandler = () => {
-    dispatch(ReactThreeFiberGameActions.restart());
-  };
-
-  // useEffect(() => {
-  //   const unsubscibeEffect = addEffect(() => {
-  //     let elapsedTime: number | string = 0;
-
-  //     if (phase === "playing") {
-  //       elapsedTime = Date.now() - startTime;
-  //     } else if (phase === "ended") {
-  //       elapsedTime = endTime - startTime;
-  //     }
-
-  //     elapsedTime /= 1000;
-  //     elapsedTime = elapsedTime.toFixed(2);
-
-  //     if (time.current) {
-  //       time.current.textContent = elapsedTime;
-  //     }
-  //   });
-
-  //   return () => {
-  //     unsubscibeEffect();
-  //   };
-  // }, [phase]);
-
-  // ${Shonen.className}
   return (
-    <div
-      className={`
+    <>
+      <div
+        className={`
      fixed top-0 left-0 w-full h-full pointer-events-none`}
-    >
-      {/* Start Game Main Menu */}
-      <StartGameMenuMain></StartGameMenuMain>
+      >
+        {/* Start Game Main Menu */}
+        <StartGameMenuMain></StartGameMenuMain>
 
-      <div className=" pointer-events-auto">
-        <InventoryMain></InventoryMain>
+        <div className=" pointer-events-auto">
+          <InventoryMain></InventoryMain>
+        </div>
+
+        {/* Pointer */}
+        <PointerMain></PointerMain>
+
+        {/* Move buttons */}
+        <MoveButtonElMain></MoveButtonElMain>
+
+        {/* Controls */}
+        <PickUpComponent></PickUpComponent>
+        <ThrowObjectComponent></ThrowObjectComponent>
+
+        {/* Player Health XP Panel */}
+        {fullscreenMode && <PlayerHealthPanel></PlayerHealthPanel>}
       </div>
-
-      {/* Pointer */}
-      <PointerMain></PointerMain>
-
-      {/* Move buttons */}
-      <MoveButtonElMain></MoveButtonElMain>
-
-      {/* Controls */}
-      <PickUpComponent></PickUpComponent>
-      <ThrowObjectComponent></ThrowObjectComponent>
-
-      {/* Player Health XP Panel */}
-      <PlayerHealthPanel></PlayerHealthPanel>
-    </div>
+    </>
   );
 };
 

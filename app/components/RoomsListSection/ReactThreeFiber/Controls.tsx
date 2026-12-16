@@ -43,6 +43,8 @@ const Controls = () => {
     const updateScale = () => {
       // Если мы в полноэкранном режиме, масштабируем контейнер под размер экрана
       if (document.fullscreenElement) {
+        dispatch(ReactThreeFiberGameActions.setFullscreenMode(true));
+
         const scale = Math.min(
           window.innerWidth / userResolution.width,
           window.innerHeight / userResolution.height,
@@ -50,6 +52,8 @@ const Controls = () => {
         container.style.transform = `scale(${scale})`;
       } else {
         // В обычном режиме возвращаем исходный размер
+        dispatch(ReactThreeFiberGameActions.setFullscreenMode(false));
+
         container.style.transform = "scale(1)";
       }
     };

@@ -6,35 +6,36 @@ import styles from "./EquipmentMain.module.css";
 
 const EquipmentMain = () => {
   const playersEquipment = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.playerItems.equipment,
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerItems.equipment,
   );
   const selectedEl = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.playerItems.selectedItem,
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerItems.selectedItem,
   );
+
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   return (
     <>
       {/* Shield */}
       <div
         data-equipmenttype={`${inventoryItemTypes.Shield}`}
-        className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Shield ? `${styles.selected}` : ""} 
-        equipmentContainer right-[66%] top-[32%] w-[55px] h-[63px] 
-        absolute overflow-hidden xl:right-[66%] xl:top-[32%]  
-        xl:h-[90px] xl:w-[80px]   `}
+        className={` h-[20%] w-[14%] ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Shield ? `${styles.selected}` : ""} 
+        equipmentContainer right-[66%] top-[33%]  
+        absolute overflow-hidden  
+        `}
       >
         {playersEquipment.shield?.id ? (
           <img
             className={`
-    h-[500%] relative max-w-none xl:h-[500%]
+    h-[500%] relative max-w-none
     top-[var(--top)] left-[var(--left)]
-    xl:top-[var(--xl-top)] xl:left-[var(--xl-left)]  `}
+   `}
             style={
               {
-                "--top": `${playersEquipment?.shield?.position?.equipmentTop}px`,
-                "--left": `${playersEquipment?.shield?.position?.equipmentLeft}px`,
-                "--xl-top": `${playersEquipment?.shield?.position?.equipmentXlTop}px`,
-                "--xl-left": `${playersEquipment?.shield?.position?.equipmentXlLeft}px`,
+                "--top": `${playersEquipment?.shield?.position?.equipmentTop}%`,
+                "--left": `${playersEquipment?.shield?.position?.equipmentLeft}%`,
               } as React.CSSProperties
             }
             src="/RPGUI/icons.png"
@@ -42,7 +43,7 @@ const EquipmentMain = () => {
           />
         ) : (
           <img
-            className={` h-[500%] relative max-w-none top-[-255px] left-[-29px]  xl:h-[600%]  xl:top-[-444px] xl:left-[-58px]  `}
+            className={`relative max-w-none h-[512%] bottom-[414%] left-[-52%]  `}
             src="/RPGUI/InventoryMainMenu_002.png"
             alt=""
           />
@@ -51,20 +52,21 @@ const EquipmentMain = () => {
       {/* Sword */}
       <div
         data-equipmenttype={`${inventoryItemTypes.Weapon}`}
-        className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Weapon ? `${styles.selected}` : ""} equipmentContainer right-[66%] top-[9%] w-[25px] h-[80px] absolute overflow-hidden xl:right-[66%] xl:top-[9%]  xl:h-[95px] xl:w-[35px]   `}
+        className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Weapon ? `${styles.selected}` : ""}
+         equipmentContainer right-[66%] top-[8%] h-[22%] w-[6%]  
+         absolute overflow-hidden   
+          `}
       >
         {playersEquipment.weapon?.id ? (
           <img
             className={`
-    h-[500%] relative max-w-none xl:h-[500%]
+    h-[500%] relative max-w-none
     top-[var(--top)] left-[var(--left)]
-    xl:top-[var(--xl-top)] xl:left-[var(--xl-left)] -rotate-45 `}
+     -rotate-45 `}
             style={
               {
-                "--top": `${playersEquipment?.weapon?.position?.equipmentTop}px`,
-                "--left": `${playersEquipment?.weapon?.position?.equipmentLeft}px`,
-                "--xl-top": `${playersEquipment?.weapon?.position?.equipmentXlTop}px`,
-                "--xl-left": `${playersEquipment?.weapon?.position?.equipmentXlLeft}px`,
+                "--top": `${playersEquipment?.weapon?.position?.equipmentTop}%`,
+                "--left": `${playersEquipment?.weapon?.position?.equipmentLeft}%`,
               } as React.CSSProperties
             }
             src="/RPGUI/icons.png"
@@ -72,7 +74,8 @@ const EquipmentMain = () => {
           />
         ) : (
           <img
-            className={` h-[500%] relative max-w-none top-[-330px] left-[-9px] xl:h-[600%]  xl:top-[-470px] xl:left-[-15px]  `}
+            className={` h-[500%] relative max-w-none 
+              top-[-406%] left-[-24%] `}
             src="/RPGUI/InventoryMainMenu_002.png"
             alt=""
           />
@@ -82,11 +85,13 @@ const EquipmentMain = () => {
       <div
         data-equipmenttype={`${inventoryItemTypes.Helmet}`}
         className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Helmet ? `${styles.selected}` : ""} 
-        equipmentContainer right-[22%] top-[9%] w-[36px] h-[40px] xl:right-[22%]
-         xl:top-[9%]  xl:h-[54px] xl:w-[50px]  absolute overflow-hidden `}
+        equipmentContainer
+        right-[22%] top-[9%] h-[12%] w-[8%]
+        absolute overflow-hidden `}
       >
         <img
-          className={`h-[1200%]   relative max-w-none top-[-407px] left-[-202px] xl:h-[1400%]  xl:top-[-650px]  xl:left-[-325px]  `}
+          className={`h-[1200%]   relative max-w-none top-[-1032%] left-[-612%]
+              `}
           src="/RPGUI/InventoryMainMenu_002.png"
           alt=""
         />
@@ -95,11 +100,12 @@ const EquipmentMain = () => {
       <div
         data-equipmenttype={`${inventoryItemTypes.Armour}`}
         className={` ${selectedEl.selectedItemData.position === "equipment" && selectedEl.selectedItemData.type === inventoryItemTypes.Helmet ? `${styles.selected}` : ""} 
-        equipmentContainer right-[14%] top-[25%] w-[70px] h-[83px] 
-        xl:right-[14%] xl:top-[25%]  xl:h-[120px] xl:w-[110px] absolute overflow-hidden `}
+        equipmentContainer right-[14%] top-[25%] w-[18%] h-[28%] 
+        absolute overflow-hidden `}
       >
         <img
-          className={` h-[500%] relative max-w-none top-[-340px] left-[-108px] xl:h-[600%]  xl:top-[-590px] xl:left-[-194px]`}
+          className={` h-[500%] relative max-w-none top-[-405%] left-[-164%]
+            `}
           src="/RPGUI/InventoryMainMenu_002.png"
           alt=""
         />

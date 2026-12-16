@@ -572,12 +572,8 @@ export interface IInventoryItem {
   position?: {
     top: number;
     left: number;
-    xlTop: number;
-    xlLeft: number;
     equipmentTop: number;
     equipmentLeft: number;
-    equipmentXlTop: number;
-    equipmentXlLeft: number;
   };
 }
 

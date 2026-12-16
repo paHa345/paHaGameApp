@@ -502,6 +502,7 @@ export interface IReactThreeFiberGameSlice {
       height: number;
       width: number;
     };
+    fullscreenMode: boolean;
   };
 }
 
@@ -634,6 +635,7 @@ interface IReactThreeFiberGameState {
     height: number;
     width: number;
   };
+  fullscreenMode: boolean;
 }
 
 const initReactThreeFiberGameState: IReactThreeFiberGameState = {
@@ -683,14 +685,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         defense: 40,
         description: "Этот щит принадлежал легендарному королю орков - Арргху",
         position: {
-          top: 5,
-          left: -44,
-          xlTop: 6,
-          xlLeft: -65,
+          top: 6,
+          left: -90,
           equipmentTop: 5,
-          equipmentLeft: -59,
-          equipmentXlTop: 6,
-          equipmentXlLeft: -80,
+          equipmentLeft: -106,
         },
       },
       helmet: {},
@@ -705,14 +703,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         defense: 20,
         description: "Такой щит обычно носят люди-воины",
         position: {
-          top: 5,
+          top: 8,
           left: 2,
-          xlTop: 6,
-          xlLeft: 5,
           equipmentTop: 5,
-          equipmentLeft: 2,
-          equipmentXlTop: 6,
-          equipmentXlLeft: 5,
+          equipmentLeft: 0,
         },
       },
       {
@@ -723,14 +717,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         description: "Обычный щит, который носят орки-солдаты",
         defense: 30,
         position: {
-          top: 5,
-          left: -93,
-          xlTop: 6,
-          xlLeft: -138,
+          top: 6,
+          left: -191,
           equipmentTop: 5,
-          equipmentLeft: -119,
-          equipmentXlTop: 6,
-          equipmentXlLeft: -170,
+          equipmentLeft: -212,
         },
       },
       {
@@ -741,14 +731,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         description: "Это разломанный меч теперь зачарован магией",
         damage: 100,
         position: {
-          top: -44,
+          top: -91,
           left: 2,
-          xlTop: -70,
-          xlLeft: 5,
-          equipmentTop: -332,
-          equipmentLeft: -52,
-          equipmentXlTop: -384,
-          equipmentXlLeft: -60,
+          equipmentTop: -404,
+          equipmentLeft: -182,
         },
       },
       {
@@ -759,14 +745,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         damage: 30,
         description: "Самый простой длинный меч",
         position: {
-          top: -44,
-          left: -93,
-          xlTop: -70,
-          xlLeft: -138,
-          equipmentTop: -239,
-          equipmentLeft: -160,
-          equipmentXlTop: -269,
-          equipmentXlLeft: -187,
+          top: -91,
+          left: -194,
+          equipmentTop: -287,
+          equipmentLeft: -581,
         },
       },
       {
@@ -777,14 +759,10 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
         damage: 40,
         description: "Самый простой длинный меч с усиленной рукояткой",
         position: {
-          top: -44,
-          left: -44,
-          xlTop: -70,
-          xlLeft: -65,
-          equipmentTop: -284,
-          equipmentLeft: -107,
-          equipmentXlTop: -328,
-          equipmentXlLeft: -128,
+          top: -91,
+          left: -90,
+          equipmentTop: -328,
+          equipmentLeft: -394,
         },
       },
     ],
@@ -911,6 +889,7 @@ const initReactThreeFiberGameState: IReactThreeFiberGameState = {
     height: 768,
     width: 1024,
   },
+  fullscreenMode: false,
 };
 
 export const ReactThreeFiberGameSlice = createSlice({
@@ -1647,6 +1626,9 @@ export const ReactThreeFiberGameSlice = createSlice({
         height: Number(action.payload.userResolution.height),
         width: Number(action.payload.userResolution.width),
       };
+    },
+    setFullscreenMode(state, action) {
+      state.fullscreenMode = action.payload;
     },
   },
 });

@@ -12,11 +12,21 @@ const LevelUpIcon = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerStat.levelPoints,
   );
 
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   return (
     <>
       {levelPoints > 0 && (
         <div
-          className={` levelUpIcon rounded-full ${styles.gradientBorder}  absolute overflow-hidden  h-[40px] w-[40px]  xl:h-[60px] xl:w-[60px]  top-[5%] left-[10%]`}
+          style={{
+            height: `${currentResolution.height / 18}px`,
+            width: `${currentResolution.height / 18}px`,
+          }}
+          className={` levelUpIcon rounded-full ${styles.gradientBorder}  
+          absolute overflow-hidden   
+          top-[6%] left-[10%]`}
         >
           <img
             className={` h-[1000%] absolute max-w-none bottom-[-63%] left-[-715%]  xl:h-[1000%]  xl:bottom-[-63%] xl:left-[-715%]  `}

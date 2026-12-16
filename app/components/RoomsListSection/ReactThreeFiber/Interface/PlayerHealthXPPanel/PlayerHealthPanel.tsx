@@ -17,25 +17,44 @@ const PlayerHealthPanel = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerStat.baseHP,
   );
 
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   useEffect(() => {
     setHealth((playerCurrentHP / playerBaseHP) * 100);
   }, [playerCurrentHP, playerBaseHP]);
 
+  // lg:bottom-[15px] lg:left-[14.5px]
+  // lg:bottom-[-280px]
   return (
     <>
       <div
         style={{
-          clipPath: `polygon(0 ${100 - health}%, 100% ${100 - health}%, 100% 100%, 0 100%)`,
+          bottom: `${(currentResolution.height / 1060) * -275}px `,
         }}
-        className="  lg:w-52 lg:h-52 w-[112px] h-[112px]  absolute bottom-[6px] left-[3px] lg:bottom-[15px] lg:left-[14.5px] rounded-full bg-red-900  "
-      ></div>
-      <div className=" absolute bottom-[-140px] lg:bottom-[-280px] left-0">
+        className=" absolute left-0"
+      >
+        <div
+          style={{
+            clipPath: `polygon(0 ${100 - health}%, 100% ${100 - health}%, 100% 100%, 0 100%)`,
+          }}
+          className=" z-[-10] w-[42%] h-[42%]  absolute 
+          left-[1%] top-[2%]
+  
+           rounded-full bg-red-900  "
+        ></div>
+
         <PlayerExperienceBar></PlayerExperienceBar>
 
         <img
-          className={` h-[265px] lg:h-[530px] `}
-          // height={isMobile ? 530 / 2 : 530}
-          // width={isMobile ? 550 / 2 : 550}
+          style={{
+            // height: `530 /  ${currentResolution.height}) * 530`,
+            height: ` ${(currentResolution.height / 1060) * 530}px `,
+          }}
+          className={` h-[20%]  `}
+          // height={(530 / currentResolution.height) * 530}
+          // width={550 / currentResolution.width*100}
           src="/RPGUI/PlayerHealthPanel.png"
           alt=""
         />

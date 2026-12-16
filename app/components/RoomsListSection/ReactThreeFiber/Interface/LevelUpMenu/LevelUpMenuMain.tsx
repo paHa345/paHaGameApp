@@ -29,13 +29,28 @@ const LevelUpMenuMain = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerStat,
   );
 
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   return (
     <>
       {showLevelUpMenuStatus && (
-        <div className=" w-[250px] h-[230px]  lg:w-[500px] lg:h-[412px] xl:w-[400px] xl:h-[400px] overflow-hidden absolute top-[240px] right-[348px] lg:top-[56px] lg:right-[505px] ">
-          <div className="closeLevelUpMenu h-[24px] w-[24px] top-[0px] right-[72px] lg:h-[34px] lg:w-[34px] lg:top-[5px] lg:right-[135px] absolute"></div>
+        <div
+          style={{
+            height: `${currentResolution.height / 4}px`,
+            width: `${((currentResolution.height / 4) * 25) / 23}px`,
+          }}
+          className=" overflow-hidden absolute 
+         top-[42%] right-[48%] "
+        >
+          <div
+            className="closeLevelUpMenu h-[10%] w-[10%] 
+          top-[0%] right-[23%]
+          absolute"
+          ></div>
           <img
-            className=" absolute top-[-18px] left-[-35px] lg:top-[-25px] lg:left-[-73px]"
+            className=" absolute top-[-8%] left-[-9%]"
             src="/RPGUI/SelectedItemMenu.png"
             alt="selectedInventoryItemMenu"
           />

@@ -14,9 +14,19 @@ import RotatePreviewModelButtons from "./RotatePreviewModelButtons";
 import AnimationPreviewModelButtons from "./AnimationPreviewModelButton";
 
 const InventoryMenuMain = () => {
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   return (
     <div>
-      <div className=" w-[400px] h-[330px]  lg:w-[500px] lg:h-[412px] xl:w-[600px] xl:h-[495px] overflow-hidden absolute top-[40px] right-[20px] lg:top-[60px] lg:right-[40px] ">
+      <div
+        style={{
+          width: ` ${(currentResolution.height / 2) * 1.25}px`,
+          height: `${currentResolution.height / 2}px`,
+        }}
+        className="  overflow-hidden absolute top-[4%] right-[0%] "
+      >
         <img src="/RPGUI/InventoryMainMenu_003.png" alt="" />
         {/* Player Stats */}
         <PlayerStats></PlayerStats>

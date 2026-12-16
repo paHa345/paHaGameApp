@@ -5,32 +5,31 @@ import styles from "./pointerDragContainer.module.css";
 
 const PointerDragContainer = () => {
   const dragItem = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.playerItems.dragItem.item,
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.playerItems.dragItem.item,
   );
-  const windowWidth = useSelector(
-    (state: IReactThreeFiberGameSlice) =>
-      state.ReactThreeFiberGameState.windowHeightWidth.width,
+
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
   );
   return (
     <>
       {dragItem.id ? (
         <div
-          className={` ${styles.gradientBorder} dragObjectContainer right-[30px] bottom-[30px] w-[50px] h-[50px] xl:right-[55wpx] xl:top-[-55px]  xl:h-[77px] xl:w-[77px] absolute overflow-hidden `}
+          style={{
+            height: ` ${currentResolution.width / 30}px`,
+            width: ` ${currentResolution.width / 30}px`,
+            right: ` ${currentResolution.width / 40}px`,
+            bottom: ` ${currentResolution.width / 40}px`,
+          }}
+          className={` ${styles.gradientBorder} dragObjectContainer 
+          absolute overflow-hidden `}
         >
           <img
-            style={
-              windowWidth > 1280
-                ? {
-                    top: `${dragItem?.position?.xlTop}px`,
-                    left: `${dragItem?.position?.xlLeft}px`,
-                  }
-                : {
-                    top: `${dragItem?.position?.top}px`,
-                    left: `${dragItem?.position?.left}px`,
-                  }
-            }
-            className={` h-[500%] relative max-w-none xl:h-[500%]  `}
+            style={{
+              top: `${dragItem?.position?.top}%`,
+              left: `${dragItem?.position?.left}%`,
+            }}
+            className={` h-[500%] relative max-w-none `}
             src="/RPGUI/icons.png"
             alt="icons"
           />
