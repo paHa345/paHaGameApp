@@ -46,7 +46,7 @@ const PlayerModelMain = () => {
   return (
     <>
       <ModelInstance
-        position={[0, -2.5, 0]}
+        position={[0, -2.5, -1]}
         playerModelRef={playerModelRef}
         playerModelScale={2}
         animationName={animationName}

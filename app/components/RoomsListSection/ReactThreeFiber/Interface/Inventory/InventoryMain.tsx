@@ -26,6 +26,10 @@ const InventoryMain = () => {
     (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.showInventory,
   );
 
+  const currentResolution = useSelector(
+    (state: IReactThreeFiberGameSlice) => state.ReactThreeFiberGameState.userResolution,
+  );
+
   useEffect(() => {
     const unsubscribeThrowObject = subscribeKeys(
       (state) => {
@@ -54,8 +58,13 @@ const InventoryMain = () => {
         style={{
           borderRadius: 8,
           overflow: "hidden",
+
+          top: `${currentResolution.height / 20}px`,
+          right: `${currentResolution.height / 5.5}px`,
+          width: `${currentResolution.height / 4.2}px`,
+          height: `${(currentResolution.height / 4.2) * 1.2}px`,
         }}
-        className={` absolute top-[9%] xl:top-[9%] right-[15%] xl:right-[18%]  w-[150px] xl:w-[200px] h-[180px] xl:h-[260px]`}
+        className={` absolute `}
       >
         <color attach="background" args={["#222"]} />
 
@@ -77,15 +86,6 @@ const InventoryMain = () => {
 
           <mesh>
             <group>
-              {/* <primitive
-                // ref={playerModelRef}
-                position={[0, -0.6, 0]}
-                object={cloneModel}
-                scale={0.4}
-                castShadow
-                dispose={null}
-              >
-              </primitive> */}
               <PlayerModelMain></PlayerModelMain>
             </group>
           </mesh>

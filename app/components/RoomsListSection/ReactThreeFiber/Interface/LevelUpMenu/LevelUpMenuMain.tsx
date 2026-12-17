@@ -50,21 +50,33 @@ const LevelUpMenuMain = () => {
           absolute"
           ></div>
           <img
-            className=" absolute top-[-8%] left-[-9%]"
+            className=" h-[120%] w-[120%] absolute top-[-8%] left-[-9%]"
             src="/RPGUI/SelectedItemMenu.png"
             alt="selectedInventoryItemMenu"
           />
 
-          <div className=" absolute top-[6%] left-[6%] w-[55%] ">
-            <div className=" flex flex-row justify-center gap-2 ">
-              <p className=" text-center text-slate-100 text-xs lg:text-xl ">Очки опыта: </p>
-              <p className=" text-center text-slate-100 text-xs lg:text-xl ">{levelPoints}</p>
+          <div className=" absolute top-[6%] left-[10%] w-[55%] ">
+            <div
+              style={{
+                fontSize: `${currentResolution.height / 60}px`,
+                lineHeight: `${currentResolution.height / 80}px`,
+              }}
+              className=" flex flex-row justify-center gap-2 "
+            >
+              <p className=" text-center text-slate-100 ">Очки опыта: </p>
+              <p className=" text-center text-slate-100 ">{levelPoints}</p>
             </div>
           </div>
 
           <div className=" absolute top-[20%] left-[6%] w-[65%] ">
             <div className=" flex flex-col gap-2 ">
-              <div className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl">
+              <div
+                style={{
+                  fontSize: `${currentResolution.height / 60}px`,
+                  lineHeight: `${currentResolution.height / 80}px`,
+                }}
+                className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl"
+              >
                 {playerStat.temporalDamage > 0 ? (
                   <FontAwesomeIcon
                     data-type={StatType.Damage}
@@ -76,7 +88,7 @@ const LevelUpMenuMain = () => {
                   <div className=" w-[15%]"></div>
                 )}
 
-                <div className="  flex flex-row h-[4vh]">
+                <div className="  flex flex-row">
                   <FontAwesomeIcon className="" icon={faWandSparkles} />
                   <p>
                     {
@@ -97,7 +109,13 @@ const LevelUpMenuMain = () => {
                 )}
               </div>
 
-              <div className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl">
+              <div
+                style={{
+                  fontSize: `${currentResolution.height / 60}px`,
+                  lineHeight: `${currentResolution.height / 80}px`,
+                }}
+                className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl"
+              >
                 {playerStat.temporalDefence > 0 ? (
                   <FontAwesomeIcon
                     data-type={StatType.Defence}
@@ -108,7 +126,7 @@ const LevelUpMenuMain = () => {
                 ) : (
                   <div className=" w-[15%]"></div>
                 )}
-                <div className="  flex flex-row h-[4vh]">
+                <div className="  flex flex-row">
                   <FontAwesomeIcon className="" icon={faShieldHalved} />
                   <p>{playerStat.baseDefence + playerStat.temporalDefence}</p>
                 </div>
@@ -124,7 +142,13 @@ const LevelUpMenuMain = () => {
                 )}
               </div>
 
-              <div className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl">
+              <div
+                style={{
+                  fontSize: `${currentResolution.height / 60}px`,
+                  lineHeight: `${currentResolution.height / 80}px`,
+                }}
+                className=" flex flex-row items-center gap-1 text-center justify-center text-slate-100 text-xs lg:text-xl"
+              >
                 {playerStat.temporalHP > 0 ? (
                   <FontAwesomeIcon
                     data-type={StatType.HP}
@@ -135,7 +159,7 @@ const LevelUpMenuMain = () => {
                 ) : (
                   <div className="  w-[15%]"></div>
                 )}
-                <div className="  flex flex-row h-[4vh]">
+                <div className="  flex flex-row">
                   <FontAwesomeIcon className="" icon={faHeart} />
                   <p>{playerStat.baseHP + playerStat.temporalHP}</p>
                 </div>
@@ -150,19 +174,26 @@ const LevelUpMenuMain = () => {
                   <div className="  w-[15%]"></div>
                 )}
               </div>
-            </div>
-            <div className=" lg:text-xl absolute bottom-[-60%] left-[6%] w-[85%] ">
-              <div className=" flex flex-row items-center gap-1 text-center justify-evenly ">
-                <FontAwesomeIcon
-                  data-applylevelupstatus={true}
-                  className="  applyCancelLevelUp fa-2xl text-green-400 "
-                  icon={faCheckCircle}
-                />
-                <FontAwesomeIcon
-                  data-applylevelupstatus={false}
-                  className=" applyCancelLevelUp fa-2xl text-rose-400 "
-                  icon={faSquareXmark}
-                />
+              <div className="  w-[100%] ">
+                <div
+                  style={{
+                    fontSize: `${currentResolution.height / 60}px`,
+                    lineHeight: `${currentResolution.height / 80}px`,
+                    paddingLeft: ` ${currentResolution.height / 80}px`,
+                  }}
+                  className=" flex flex-row items-center gap-1 text-center justify-evenly "
+                >
+                  <FontAwesomeIcon
+                    data-applylevelupstatus={true}
+                    className="  applyCancelLevelUp fa-2xl text-green-400 "
+                    icon={faCheckCircle}
+                  />
+                  <FontAwesomeIcon
+                    data-applylevelupstatus={false}
+                    className=" applyCancelLevelUp fa-2xl text-rose-400 "
+                    icon={faSquareXmark}
+                  />
+                </div>
               </div>
             </div>
           </div>
